@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1DA Fries — Jhansi's Late-Night Fry Obsession 🍟</title>
+
+  <!-- Google Fonts: Fredoka (playful chunky headings) & Plus Jakarta Sans (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            plum: '#140B29',
+            plumLight: '#221442',
+            fryGold: '#FFD23F',
+            periRed: '#FF3B30',
+            electricMint: '#00E5A0',
+            cream: '#FFF8EB',
+            sauceOrange: '#FF7A00',
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* Custom Pop Street-Food Styling */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFF8EB;
+      color: #140B29;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Chunky Neo-Pop Offset Shadows */
+    .pop-shadow {
+      box-shadow: 6px 6px 0px #140B29;
+    }
+    .pop-shadow-sm {
+      box-shadow: 4px 4px 0px #140B29;
+    }
+    .pop-shadow-gold {
+      box-shadow: 6px 6px 0px #FFD23F;
+    }
+    .pop-shadow-mint {
+      box-shadow: 6px 6px 0px #00E5A0;
+    }
+    .pop-shadow-red {
+      box-shadow: 6px 6px 0px #FF3B30;
+    }
+
+    .pop-btn {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pop-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0px #140B29;
+    }
+    .pop-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px #140B29;
+    }
+
+    /* 3D Tilt Card Setup */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      will-change: transform;
+    }
+    .tilt-inner {
+      transform: translateZ(24px);
+    }
+
+    /* Animated Scrolling Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Floating Sticker Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.8s ease-in-out infinite;
+    }
+
+    /* Hero Canvas Styling */
+    #hero-canvas-container {
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    #hero-canvas-container:active {
+      cursor: grabbing;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #140B29;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFD23F;
+      border-radius: 999px;
+      border: 2px solid #140B29;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-fryGold selection:text-plum">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-plum/95 backdrop-blur-md border-b-4 border-fryGold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-periRed border-2 border-fryGold flex items-center justify-center text-2xl shadow-[3px_3px_0px_#FFD23F] group-hover:rotate-6 transition-transform">
+          🍟
+        </div>
+        <div>
+          <span class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-fryGold leading-none block">1DA FRIES</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-electricMint block">Jhansi • Open Till 12 AM</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 font-bold text-sm text-cream">
+        <a href="#menu" class="hover:text-fryGold transition-colors">Menu</a>
+        <a href="#customizer" class="hover:text-electricMint transition-colors">Build Your Box</a>
+        <a href="#location" class="hover:text-fryGold transition-colors">Visit Us</a>
+        <a href="https://www.instagram.com/1da_fries" target="_blank" rel="noopener noreferrer" class="hover:text-periRed transition-colors flex items-center gap-1">
+          <span>@1da_fries</span>
+        </a>
+      </nav>
+
+      <!-- Cart Trigger Button -->
+      <div class="flex items-center gap-3">
+        <button id="open-cart-btn" class="relative flex items-center gap-2 bg-fryGold text-plum font-display font-bold px-4 py-2.5 rounded-2xl border-2 border-plum pop-shadow-sm hover:-translate-y-0.5 transition-all cursor-pointer">
+          <span class="text-lg">🛒</span>
+          <span class="hidden sm:inline">My Box</span>
+          <span id="cart-count-badge" class="bg-periRed text-white text-xs font-extrabold px-2 py-0.5 rounded-full border border-plum">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3D INTERACTIVE HERO SECTION ==================== -->
+  <section id="top" class="relative bg-plum text-cream overflow-hidden pt-8 pb-16 lg:pt-12 lg:pb-24">
+    <!-- Decorative Background Glows -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-periRed/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-[28rem] h-[28rem] rounded-full bg-fryGold/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] rounded-full bg-electricMint/10 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+
+        <!-- Left Column: Copy & CTAs -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <!-- Rating & Late Night Pill -->
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <span class="inline-flex items-center gap-1.5 bg-plumLight border-2 border-fryGold text-fryGold px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+              ⭐ 4.7 Rated in Jhansi
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-electricMint text-plum border-2 border-plum px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold">
+              🌙 Open Daily Till 12:00 AM
+            </span>
+          </div>
+
+          <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.03] tracking-tight">
+            Crispy. <span class="text-fryGold">Cheesy.</span><br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-periRed via-sauceOrange to-fryGold">Unstoppable.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-cream/85 max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
+            Welcome to <strong class="text-fryGold">1DA Fries</strong> — Jhansi's ultimate late-night obsession right at <strong class="text-electricMint">BU Gate No. 2</strong>. Loaded fries, fiery street Chinese, and midnight combos crafted to hit every craving.
+          </p>
+
+          <!-- Primary Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#menu" class="bg-fryGold text-plum font-display font-bold text-lg px-7 py-3.5 rounded-2xl border-2 border-plum shadow-[5px_5px_0px_#FF3B30] hover:-translate-y-1 transition-transform">
+              Explore Menu 🍟
+            </a>
+            <a href="#customizer" class="bg-electricMint text-plum font-display font-bold text-lg px-7 py-3.5 rounded-2xl border-2 border-plum shadow-[5px_5px_0px_#FFD23F] hover:-translate-y-1 transition-transform">
+              Build Your Box ✨
+            </a>
+          </div>
+
+          <!-- Quick Stats Row -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-md mx-auto lg:mx-0">
+            <div class="bg-plumLight/80 border-2 border-white/15 rounded-2xl p-3 text-center">
+              <div class="font-display text-2xl font-bold text-fryGold">100%</div>
+              <div class="text-xs text-cream/75 font-semibold">Pure Veg & Fresh</div>
+            </div>
+            <div class="bg-plumLight/80 border-2 border-white/15 rounded-2xl p-3 text-center">
+              <div class="font-display text-2xl font-bold text-electricMint">12 AM</div>
+              <div class="text-xs text-cream/75 font-semibold">Midnight Cravings</div>
+            </div>
+            <div class="bg-plumLight/80 border-2 border-white/15 rounded-2xl p-3 text-center">
+              <div class="font-display text-2xl font-bold text-periRed">₹79+</div>
+              <div class="text-xs text-cream/75 font-semibold">Pocket Friendly</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Three.js 3D Fry Carton Stage -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <div class="relative w-full max-w-lg aspect-square sm:aspect-[5/4] lg:aspect-square rounded-[2rem] bg-gradient-to-br from-plumLight via-[#2a1752] to-plum border-4 border-fryGold pop-shadow-red overflow-hidden">
+            <!-- Floating Sticker Badge -->
+            <div class="absolute top-4 left-4 z-20 bg-fryGold text-plum font-display font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-full border-2 border-plum pop-shadow-sm animate-float">
+              👆 Drag to Spin 3D Box!
+            </div>
+
+            <!-- Live 3D Status Pill -->
+            <div id="flavor-status" class="absolute top-4 right-4 z-20 bg-plum/80 backdrop-blur-sm text-electricMint font-bold text-xs px-3 py-1.5 rounded-full border border-electricMint/40">
+              ✨ 3D Interactive
+            </div>
+
+            <!-- Three.js Canvas Container -->
+            <div id="hero-canvas-container" class="w-full h-full"></div>
+          </div>
+
+          <!-- Interactive 3D Flavor Burst Controls -->
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-3 w-full max-w-lg">
+            <button onclick="triggerFlavorBurst('periperi')" class="flex-1 min-w-[130px] bg-periRed text-white font-display font-bold text-sm sm:text-base px-4 py-3 rounded-2xl border-2 border-plum pop-shadow-sm hover:-translate-y-1 active:translate-y-0.5 transition-all cursor-pointer">
+              🔥 Peri-Peri Dust
+            </button>
+            <button onclick="triggerFlavorBurst('cheese')" class="flex-1 min-w-[130px] bg-fryGold text-plum font-display font-bold text-sm sm:text-base px-4 py-3 rounded-2xl border-2 border-plum pop-shadow-sm hover:-translate-y-1 active:translate-y-0.5 transition-all cursor-pointer">
+              🧀 Extra Cheese
+            </button>
+            <button onclick="triggerFlavorBurst('shake')" class="flex-1 min-w-[130px] bg-electricMint text-plum font-display font-bold text-sm sm:text-base px-4 py-3 rounded-2xl border-2 border-plum pop-shadow-sm hover:-translate-y-1 active:translate-y-0.5 transition-all cursor-pointer">
+              💥 Shake Box!
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ANGLED SCROLLING MARQUEE TICKER ==================== -->
+  <div class="relative -my-4 z-20 overflow-hidden bg-fryGold border-y-4 border-plum py-3.5 -rotate-1 scale-[1.02] shadow-lg">
+    <div class="marquee-track font-display font-bold text-plum text-lg sm:text-xl tracking-wide uppercase">
+      <div class="flex items-center gap-8 px-4">
+        <span>🍟 LOADED FRIES</span>
+        <span>•</span>
+        <span>🌶️ STREET CHINESE</span>
+        <span>•</span>
+        <span>🌙 OPEN TILL 12 AM</span>
+        <span>•</span>
+        <span>📍 BU GATE 2, JHANSI</span>
+        <span>•</span>
+        <span>⭐ 4.7 RATED</span>
+        <span>•</span>
+        <span>📸 @1DA_FRIES</span>
+        <span>•</span>
+      </div>
+      <div class="flex items-center gap-8 px-4" aria-hidden="true">
+        <span>🍟 LOADED FRIES</span>
+        <span>•</span>
+        <span>🌶️ STREET CHINESE</span>
+        <span>•</span>
+        <span>🌙 OPEN TILL 12 AM</span>
+        <span>•</span>
+        <span>📍 BU GATE 2, JHANSI</span>
+        <span>•</span>
+        <span>⭐ 4.7 RATED</span>
+        <span>•</span>
+        <span>📸 @1DA_FRIES</span>
+        <span>•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE 3D-TILT MENU SECTION ==================== -->
+  <section id="menu" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="inline-block bg-periRed text-white font-display font-bold text-sm px-4 py-1.5 rounded-full border-2 border-plum pop-shadow-sm mb-4">
+        🔥 JHANSI'S FAVORITES
+      </span>
+      <h2 class="font-display text-4xl sm:text-5xl font-bold text-plum mb-4">
+        Our Signature Menu
+      </h2>
+      <p class="text-plum/75 font-medium text-base sm:text-lg">
+        Freshly fried golden potatoes, sizzling wok-tossed street Chinese, and late-night combos. Tap <strong class="text-periRed">+ Add</strong> to build your WhatsApp order!
+      </p>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div id="menu-tabs" class="flex flex-wrap items-center justify-center gap-3 mb-12">
+      <!-- Rendered via JS -->
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Rendered via JS -->
+    </div>
+  </section>
+
+  <!-- ==================== BUILD YOUR OWN 1DA BOX CUSTOMIZER ==================== -->
+  <section id="customizer" class="py-20 bg-plum text-cream relative overflow-hidden border-y-4 border-plum">
+    <!-- Background Accents -->
+    <div class="pointer-events-none absolute top-0 right-0 w-80 h-80 bg-electricMint/10 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 left-0 w-80 h-80 bg-periRed/15 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-block bg-electricMint text-plum font-display font-bold text-sm px-4 py-1.5 rounded-full border-2 border-plum pop-shadow-sm mb-4">
+          🎨 CREATIVE FRY LAB
+        </span>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold text-fryGold mb-3">
+          Build Your Own 1DA Box
+        </h2>
+        <p class="text-cream/80 font-medium text-base sm:text-lg">
+          Mix your fry cut, pick your signature sauce drizzle, and stack on toppings. Watch your custom box come alive!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Step-by-Step Selectors -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- Step 1: Fry Base -->
+          <div class="bg-plumLight border-2 border-white/15 rounded-3xl p-6">
+            <h3 class="font-display text-xl font-bold text-fryGold mb-4 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-fryGold text-plum text-sm flex items-center justify-center font-extrabold">1</span>
+              Pick Your Fry Base
+            </h3>
+            <div id="custom-base-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Step 2: Sauce Drizzle -->
+          <div class="bg-plumLight border-2 border-white/15 rounded-3xl p-6">
+            <h3 class="font-display text-xl font-bold text-electricMint mb-4 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-electricMint text-plum text-sm flex items-center justify-center font-extrabold">2</span>
+              Pick Your Sauce Drizzle
+            </h3>
+            <div id="custom-sauce-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Step 3: Toppings -->
+          <div class="bg-plumLight border-2 border-white/15 rounded-3xl p-6">
+            <h3 class="font-display text-xl font-bold text-periRed mb-4 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-periRed text-white text-sm flex items-center justify-center font-extrabold">3</span>
+              Load Up Toppings <span class="text-xs font-sans font-normal text-cream/60">(Select multiple)</span>
+            </h3>
+            <div id="custom-topping-options" class="grid grid-cols-2 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Live Visual Stack Preview Card -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <div class="bg-cream text-plum rounded-[2rem] border-4 border-fryGold p-6 sm:p-8 pop-shadow-mint">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-display font-bold text-xl">Your Custom 1DA Box</span>
+              <span class="bg-plum text-fryGold font-display font-bold text-xs px-3 py-1 rounded-full">LIVE PREVIEW</span>
+            </div>
+
+            <!-- Visual Stacked Layers Graphic -->
+            <div id="custom-visual-stage" class="relative h-64 rounded-2xl bg-plum overflow-hidden border-2 border-plum mb-6 flex flex-col items-center justify-end p-5">
+              <!-- Floating Toppings Badges -->
+              <div id="preview-toppings-layer" class="flex flex-wrap items-center justify-center gap-2 mb-3 z-20">
+                <!-- Dynamic topping chips -->
+              </div>
+
+              <!-- Sauce Drizzle Wave -->
+              <div id="preview-sauce-layer" class="w-48 h-7 rounded-full border-2 border-plum shadow-md z-20 -mb-3 flex items-center justify-center text-xs font-extrabold transition-colors duration-300">
+                Liquid Cheddar
+              </div>
+
+              <!-- Fries Stack -->
+              <div id="preview-fries-layer" class="flex items-end justify-center gap-1.5 z-10 -mb-4">
+                <div class="w-4 h-20 bg-fryGold border-2 border-plum rounded-t-md -rotate-6"></div>
+                <div class="w-4 h-24 bg-fryGold border-2 border-plum rounded-t-md -rotate-2"></div>
+                <div class="w-4 h-26 bg-fryGold border-2 border-plum rounded-t-md"></div>
+                <div class="w-4 h-24 bg-fryGold border-2 border-plum rounded-t-md rotate-3"></div>
+                <div class="w-4 h-20 bg-fryGold border-2 border-plum rounded-t-md rotate-6"></div>
+              </div>
+
+              <!-- 1DA Red Carton -->
+              <div class="w-44 h-20 bg-periRed border-2 border-plum rounded-b-2xl rounded-t-md z-20 flex items-center justify-center shadow-inner">
+                <div class="bg-fryGold text-plum font-display font-bold px-4 py-1 rounded-xl border-2 border-plum text-lg">
+                  1DA
+                </div>
+              </div>
+            </div>
+
+            <!-- Selected Summary -->
+            <div class="space-y-2.5 text-sm font-semibold mb-6 bg-white p-4 rounded-2xl border-2 border-plum/10">
+              <div class="flex justify-between">
+                <span class="text-plum/70">Base:</span>
+                <span id="summary-base" class="font-bold text-plum">Classic Salted Fries</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-plum/70">Sauce:</span>
+                <span id="summary-sauce" class="font-bold text-plum">Liquid Cheddar</span>
+              </div>
+              <div class="flex justify-between items-start gap-2">
+                <span class="text-plum/70">Toppings:</span>
+                <span id="summary-toppings" class="font-bold text-plum text-right">None</span>
+              </div>
+            </div>
+
+            <!-- Total & Add to Cart -->
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-bold text-plum/70">Box Total</span>
+              <span id="custom-total-price" class="font-display text-4xl font-bold text-periRed">₹109</span>
+            </div>
+
+            <button id="add-custom-box-btn" class="w-full bg-fryGold text-plum font-display font-bold text-lg py-4 rounded-2xl border-2 border-plum pop-shadow pop-btn cursor-pointer">
+              + Add Custom Box to Cart 🍟
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOCATION, LATE-NIGHT VIBE & INSTAGRAM ==================== -->
+  <section id="location" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+      <!-- Location & Hours Card -->
+      <div class="lg:col-span-7 bg-white rounded-[2rem] border-4 border-plum p-7 sm:p-10 pop-shadow flex flex-col justify-between">
+        <div>
+          <span class="inline-block bg-fryGold text-plum font-display font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full border-2 border-plum mb-5">
+            📍 FIND US IN JHANSI
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-plum mb-4">
+            Craving Midnight Fries? Pull Up to BU Gate No. 2!
+          </h2>
+          <p class="text-plum/80 font-medium mb-6 leading-relaxed">
+            Bundelkhand University Gate No. 2, Mirjapur - Jhansi Hwy, beside Bundelkhand University Road, Karguan Gaon, Jhansi, Uttar Pradesh 284128
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            <div class="bg-cream rounded-2xl p-4 border-2 border-plum">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-periRed mb-1">Opening Hours</div>
+              <div class="font-display font-bold text-lg text-plum">Open Daily Till 12:00 AM</div>
+              <div class="text-xs text-plum/70 font-semibold">Late-night cravings covered 🌙</div>
+            </div>
+            <div class="bg-cream rounded-2xl p-4 border-2 border-plum">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-periRed mb-1">Call / WhatsApp</div>
+              <a href="tel:+917348746625" class="font-display font-bold text-lg text-plum hover:text-periRed transition-colors block">
+                +91 7348746625
+              </a>
+              <div class="text-xs text-plum/70 font-semibold">Quick pickup & takeaway 📞</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-4">
+          <a href="https://www.google.com/maps/search/?api=1&query=1DA+Fries+Bundelkhand+University+Gate+2+Jhansi" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[200px] text-center bg-electricMint text-plum font-display font-bold text-base px-6 py-3.5 rounded-2xl border-2 border-plum pop-shadow-sm pop-btn">
+            🗺️ Open in Google Maps
+          </a>
+          <a href="https://wa.me/917348746625?text=Hi%201DA%20Fries!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[200px] text-center bg-fryGold text-plum font-display font-bold text-base px-6 py-3.5 rounded-2xl border-2 border-plum pop-shadow-sm pop-btn">
+            💬 Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Vibrant Instagram CTA Card -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-[#FF3B30] via-[#FF7A00] to-[#FFD23F] rounded-[2rem] border-4 border-plum p-7 sm:p-10 pop-shadow text-plum flex flex-col justify-between relative overflow-hidden">
+        <div class="relative z-10">
+          <div class="w-16 h-16 rounded-2xl bg-plum text-fryGold flex items-center justify-center text-3xl border-2 border-cream mb-6 shadow-[4px_4px_0px_#FFF8EB]">
+            📸
+          </div>
+          <span class="inline-block bg-plum text-electricMint font-bold text-xs px-3 py-1 rounded-full mb-3">
+            FOLLOW THE CRUNCH
+          </span>
+          <h3 class="font-display text-3xl sm:text-4xl font-bold text-plum mb-3">
+            @1da_fries
+          </h3>
+          <p class="font-semibold text-plum/90 mb-6 leading-relaxed">
+            Catch our sizzling cheese pulls, secret midnight drops, and Jhansi foodie reels directly on Instagram!
+          </p>
+
+          <!-- Mini Visual Feed Pills -->
+          <div class="grid grid-cols-3 gap-2.5 mb-8">
+            <div class="aspect-square rounded-2xl bg-plum/90 border-2 border-plum flex flex-col items-center justify-center text-2xl p-2 text-center">
+              <span>🧀</span>
+              <span class="text-[10px] font-bold text-fryGold mt-1">Cheese Pull</span>
+            </div>
+            <div class="aspect-square rounded-2xl bg-plum/90 border-2 border-plum flex flex-col items-center justify-center text-2xl p-2 text-center">
+              <span>🌶️</span>
+              <span class="text-[10px] font-bold text-electricMint mt-1">Peri-Peri</span>
+            </div>
+            <div class="aspect-square rounded-2xl bg-plum/90 border-2 border-plum flex flex-col items-center justify-center text-2xl p-2 text-center">
+              <span>🥡</span>
+              <span class="text-[10px] font-bold text-cream mt-1">Wok Hot</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://www.instagram.com/1da_fries" target="_blank" rel="noopener noreferrer" class="relative z-10 w-full text-center bg-plum text-fryGold font-display font-bold text-lg py-4 rounded-2xl border-2 border-plum shadow-[5px_5px_0px_#FFF8EB] hover:-translate-y-1 transition-transform">
+          Follow @1da_fries on Instagram →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-plum text-cream border-t-4 border-fryGold py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🍟</span>
+        <span class="font-display font-bold text-xl text-fryGold">1DA FRIES</span>
+        <span class="text-cream/50">|</span>
+        <span class="text-sm text-cream/75 font-medium">BU Gate No. 2, Jhansi</span>
+      </div>
+      <p class="text-xs sm:text-sm text-cream/65 font-medium">
+        © <span id="year"></span> 1DA Fries Jhansi. Crispy. Cheesy. Unstoppable.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OUT CART DRAWER ==================== -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-plum/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream border-l-4 border-plum z-50 translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="p-6 bg-plum text-cream border-b-4 border-fryGold flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🛒</span>
+        <div>
+          <h3 class="font-display text-2xl font-bold text-fryGold leading-none">Your 1DA Box</h3>
+          <span class="text-xs text-electricMint font-semibold">WhatsApp Express Checkout</span>
+        </div>
+      </div>
+      <button id="close-cart-btn" class="w-10 h-10 rounded-xl bg-plumLight text-cream border-2 border-fryGold font-bold text-xl hover:bg-periRed transition-colors cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Rendered via JS -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="p-6 bg-white border-t-4 border-plum space-y-4">
+      <div class="flex items-center justify-between text-lg font-bold">
+        <span class="text-plum/75">Subtotal</span>
+        <span id="cart-subtotal" class="font-display text-3xl text-periRed">₹0</span>
+      </div>
+      <button id="whatsapp-checkout-btn" class="w-full bg-electricMint text-plum font-display font-bold text-lg py-4 rounded-2xl border-2 border-plum pop-shadow pop-btn flex items-center justify-center gap-2 cursor-pointer">
+        <span>💬 Order on WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-plum text-fryGold font-display font-bold px-6 py-3 rounded-2xl border-2 border-fryGold pop-shadow-sm opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    Added to your 1DA Box! 🍟
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // =========================================================================
+    // 1. MENU DATA & STATE
+    // =========================================================================
+    const MENU_CATEGORIES = ['All', 'Loaded Fries', 'Street Chinese', 'Quick Bites', 'Midnight Combos'];
+
+    const MENU_ITEMS = [
+      {
+        id: 'classic-salted',
+        name: 'Classic Salted Fries',
+        category: 'Loaded Fries',
+        price: 79,
+        spice: 'Mild',
+        desc: 'Double-fried golden potato sticks tossed in signature flaky sea salt.',
+        emoji: '🍟',
+        bg: 'from-amber-200 to-yellow-300',
+        badge: 'Bestseller'
+      },
+      {
+        id: 'peri-peri-crunch',
+        name: 'Peri-Peri Crunch Fries',
+        category: 'Loaded Fries',
+        price: 99,
+        spice: 'Spicy 🌶️',
+        desc: 'Crispy fries dusted generously with fiery African peri-peri spice mix.',
+        emoji: '🔥',
+        bg: 'from-red-200 to-orange-300',
+        badge: 'Hot Pick'
+      },
+      {
+        id: 'cheesy-volcano',
+        name: 'Cheesy Volcano Loaded Fries',
+        category: 'Loaded Fries',
+        price: 139,
+        spice: 'Cheesy 🧀',
+        desc: 'Smothered in molten liquid cheddar, jalapenos, and creamy garlic mayo.',
+        emoji: '🧀',
+        bg: 'from-yellow-200 to-amber-400',
+        badge: '1DA Special'
+      },
+      {
+        id: 'tandoori-mayo-fries',
+        name: 'Tandoori Mayo Fries',
+        category: 'Loaded Fries',
+        price: 129,
+        spice: 'Smoky',
+        desc: 'Smoky desi tandoori drizzle, crispy onions, and fresh mint mayo swirl.',
+        emoji: '🧡',
+        bg: 'from-orange-200 to-red-300',
+        badge: ''
+      },
+      {
+        id: 'veg-hakka-noodles',
+        name: 'Veg Hakka Noodles',
+        category: 'Street Chinese',
+        price: 119,
+        spice: 'Medium 🌶️',
+        desc: 'High-flame wok-tossed noodles with crunchy veggies and street-style soy.',
+        emoji: '🍜',
+        bg: 'from-emerald-200 to-teal-300',
+        badge: 'Wok Hot'
+      },
+      {
+        id: 'chilli-paneer-dry',
+        name: 'Chilli Paneer Dry',
+        category: 'Street Chinese',
+        price: 159,
+        spice: 'Spicy 🌶️',
+        desc: 'Crispy cottage cheese cubes tossed with bell peppers, garlic & fiery chilli sauce.',
+        emoji: '🥘',
+        bg: 'from-rose-200 to-red-300',
+        badge: 'Crowd Fav'
+      },
+      {
+        id: 'honey-chilli-potato',
+        name: 'Crispy Honey Chilli Potato',
+        category: 'Quick Bites',
+        price: 139,
+        spice: 'Sweet & Spicy',
+        desc: 'Crunchy potato fingers glazed in sticky honey-chilli sauce & toasted sesame.',
+        emoji: '🍯',
+        bg: 'from-orange-200 to-amber-300',
+        badge: 'Crispy'
+      },
+      {
+        id: 'schezwan-fried-rice',
+        name: 'Schezwan Fried Rice',
+        category: 'Street Chinese',
+        price: 119,
+        spice: 'Spicy 🌶️',
+        desc: 'Aromatic long-grain rice tossed in bold house-made Schezwan pepper paste.',
+        emoji: '🍚',
+        bg: 'from-red-200 to-pink-300',
+        badge: ''
+      },
+      {
+        id: 'veg-manchurian',
+        name: 'Veg Manchurian Dry',
+        category: 'Quick Bites',
+        price: 129,
+        spice: 'Medium',
+        desc: 'Crispy veggie dumplings coated in garlicky tangy Indo-Chinese glaze.',
+        emoji: '🥟',
+        bg: 'from-lime-200 to-emerald-300',
+        badge: ''
+      },
+      {
+        id: 'bu-gate-midnight-combo',
+        name: 'BU Gate Midnight Combo',
+        category: 'Midnight Combos',
+        price: 199,
+        spice: 'Combo Deal',
+        desc: 'Peri-Peri Fries + Veg Hakka Noodles + Chilled Dip. Built for late-night squads!',
+        emoji: '🌙',
+        bg: 'from-purple-200 to-indigo-300',
+        badge: 'Save ₹39'
+      }
+    ];
+
+    let activeCategory = 'All';
+    let cart = [];
+
+    // =========================================================================
+    // 2. RENDER MENU TABS & 3D TILT CARDS
+    // =========================================================================
+    function renderMenuTabs() {
+      const tabsEl = document.getElementById('menu-tabs');
+      tabsEl.innerHTML = MENU_CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            onclick="setCategory('${cat}')"
+            class="px-5 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base border-2 border-plum transition-all cursor-pointer ${
+              isActive
+                ? 'bg-plum text-fryGold pop-shadow-sm -translate-y-0.5'
+                : 'bg-white text-plum hover:bg-fryGold/40'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderMenuTabs();
+      renderMenuGrid();
+    }
+
+    function renderMenuGrid() {
+      const gridEl = document.getElementById('menu-grid');
+      const filtered = activeCategory === 'All'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(item => item.category === activeCategory);
+
+      gridEl.innerHTML = filtered.map(item => `
+        <div class="tilt-card bg-white rounded-[1.75rem] border-3 border-2 border-plum p-5 pop-shadow flex flex-col justify-between relative group">
+          <div class="tilt-inner">
+            <!-- Top Illustration Banner -->
+            <div class="relative h-36 rounded-2xl bg-gradient-to-br ${item.bg} border-2 border-plum mb-4 flex items-center justify-center overflow-hidden">
+              <span class="text-6xl drop-shadow-md group-hover:scale-110 transition-transform duration-300">${item.emoji}</span>
+              ${item.badge ? `
+                <span class="absolute top-3 left-3 bg-plum text-fryGold text-xs font-display font-bold px-3 py-1 rounded-full">
+                  ${item.badge}
+                </span>
+              ` : ''}
+              <!-- Pure Veg Indicator -->
+              <span class="absolute top-3 right-3 w-6 h-6 bg-white rounded-md border-2 border-green-600 flex items-center justify-center" title="100% Vegetarian">
+                <span class="w-2.5 h-2.5 rounded-full bg-green-600"></span>
+              </span>
+            </div>
+
+            <!-- Item Details -->
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <h3 class="font-display text-xl font-bold text-plum leading-snug">${item.name}</h3>
+              <span class="font-display text-xl font-bold text-periRed shrink-0">₹${item.price}</span>
+            </div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-plum/55 mb-2">${item.category} • ${item.spice}</div>
+            <p class="text-sm text-plum/75 font-medium leading-relaxed mb-5">${item.desc}</p>
+          </div>
+
+          <button
+            onclick="addToCart('${item.id}', '${item.name.replace(/'/g, "\\'")}', ${item.price})"
+            class="w-full bg-fryGold text-plum font-display font-bold py-3 rounded-xl border-2 border-plum pop-shadow-sm hover:bg-electricMint transition-colors cursor-pointer"
+          >
+            + Add to Box
+          </button>
+        </div>
+      `).join('');
+
+      attachTiltEffects();
+    }
+
+    // 3D Perspective Tilt Effect on Menu Cards
+    function attachTiltEffects() {
+      const cards = document.querySelectorAll('.tilt-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -7;
+          const rotateY = ((x - centerX) / centerX) * 7;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+      });
+    }
+
+    // =========================================================================
+    // 3. BUILD YOUR OWN 1DA BOX CUSTOMIZER
+    // =========================================================================
+    const CUSTOM_BASES = [
+      { id: 'classic', name: 'Classic Salted', price: 79, color: '#FFD23F' },
+      { id: 'crinkle', name: 'Crinkle Cut', price: 89, color: '#FFC300' },
+      { id: 'periperi', name: 'Peri-Peri Spiced', price: 99, color: '#FF7A00' }
+    ];
+
+    const CUSTOM_SAUCES = [
+      { id: 'cheddar', name: 'Liquid Cheddar', price: 30, bg: '#FFD23F', text: '#140B29' },
+      { id: 'chipotle', name: 'Chipotle Mayo', price: 25, bg: '#FF7A00', text: '#FFFFFF' },
+      { id: 'tandoori', name: 'Tandoori Mint', price: 25, bg: '#00E5A0', text: '#140B29' },
+      { id: 'schezwan', name: 'Fiery Schezwan', price: 25, bg: '#FF3B30', text: '#FFFFFF' }
+    ];
+
+    const CUSTOM_TOPPINGS = [
+      { id: 'jalapenos', name: 'Jalapenos', price: 20, emoji: '🫑' },
+      { id: 'onions', name: 'Crispy Onions', price: 20, emoji: '🧅' },
+      { id: 'extracheese', name: 'Extra Cheese', price: 35, emoji: '🧀' },
+      { id: 'chilliflakes', name: 'Chilli Flakes', price: 10, emoji: '🌶️' }
+    ];
+
+    let customSelection = {
+      base: CUSTOM_BASES[0],
+      sauce: CUSTOM_SAUCES[0],
+      toppings: []
+    };
+
+    function renderCustomizer() {
+      // Base options
+      document.getElementById('custom-base-options').innerHTML = CUSTOM_BASES.map(b => {
+        const active = customSelection.base.id === b.id;
+        return `
+          <button onclick="selectCustomBase('${b.id}')" class="p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer ${
+            active ? 'bg-fryGold text-plum border-white shadow-[3px_3px_0px_#00E5A0]' : 'bg-plum text-cream border-white/20 hover:border-fryGold'
+          }">
+            <div class="font-display font-bold text-base">${b.name}</div>
+            <div class="text-xs font-extrabold opacity-80">₹${b.price}</div>
+          </button>
+        `;
+      }).join('');
+
+      // Sauce options
+      document.getElementById('custom-sauce-options').innerHTML = CUSTOM_SAUCES.map(s => {
+        const active = customSelection.sauce.id === s.id;
+        return `
+          <button onclick="selectCustomSauce('${s.id}')" class="p-3.5 rounded-2xl border-2 text-left flex items-center justify-between transition-all cursor-pointer ${
+            active ? 'bg-electricMint text-plum border-white shadow-[3px_3px_0px_#FFD23F]' : 'bg-plum text-cream border-white/20 hover:border-electricMint'
+          }">
+            <div>
+              <div class="font-display font-bold text-base">${s.name}</div>
+              <div class="text-xs font-extrabold opacity-80">+₹${s.price}</div>
+            </div>
+            <span class="w-5 h-5 rounded-full border-2 border-plum" style="background:${s.bg}"></span>
+          </button>
+        `;
+      }).join('');
+
+      // Toppings options
+      document.getElementById('custom-topping-options').innerHTML = CUSTOM_TOPPINGS.map(t => {
+        const active = customSelection.toppings.some(x => x.id === t.id);
+        return `
+          <button onclick="toggleCustomTopping('${t.id}')" class="p-3.5 rounded-2xl border-2 text-left flex items-center justify-between transition-all cursor-pointer ${
+            active ? 'bg-periRed text-white border-white shadow-[3px_3px_0px_#FFD23F]' : 'bg-plum text-cream border-white/20 hover:border-periRed'
+          }">
+            <div>
+              <div class="font-display font-bold text-sm sm:text-base">${t.emoji} ${t.name}</div>
+              <div class="text-xs font-extrabold opacity-80">+₹${t.price}</div>
+            </div>
+            <span class="text-sm font-bold">${active ? '✓' : '+'}</span>
+          </button>
+        `;
+      }).join('');
+
+      updateCustomPreview();
+    }
+
+    function selectCustomBase(id) {
+      customSelection.base = CUSTOM_BASES.find(b => b.id === id);
+      renderCustomizer();
+    }
+
+    function selectCustomSauce(id) {
+      customSelection.sauce = CUSTOM_SAUCES.find(s => s.id === id);
+      renderCustomizer();
+    }
+
+    function toggleCustomTopping(id) {
+      const exists = customSelection.toppings.find(t => t.id === id);
+      if (exists) {
+        customSelection.toppings = customSelection.toppings.filter(t => t.id !== id);
+      } else {
+        customSelection.toppings.push(CUSTOM_TOPPINGS.find(t => t.id === id));
+      }
+      renderCustomizer();
+    }
+
+    function updateCustomPreview() {
+      const { base, sauce, toppings } = customSelection;
+      const total = base.price + sauce.price + toppings.reduce((sum, t) => sum + t.price, 0);
+
+      // Update visual fry sticks color
+      const frySticks = document.querySelectorAll('#preview-fries-layer > div');
+      frySticks.forEach(stick => {
+        stick.style.backgroundColor = base.color;
+      });
+
+      // Update sauce wave
+      const sauceLayer = document.getElementById('preview-sauce-layer');
+      sauceLayer.textContent = sauce.name;
+      sauceLayer.style.backgroundColor = sauce.bg;
+      sauceLayer.style.color = sauce.text;
+
+      // Update toppings chips
+      const toppingsLayer = document.getElementById('preview-toppings-layer');
+      toppingsLayer.innerHTML = toppings.map(t => `
+        <span class="bg-white text-plum text-xs font-bold px-2.5 py-1 rounded-full border border-plum shadow-sm">
+          ${t.emoji} ${t.name}
+        </span>
+      `).join('');
+
+      // Update summary text & total
+      document.getElementById('summary-base').textContent = base.name;
+      document.getElementById('summary-sauce').textContent = sauce.name;
+      document.getElementById('summary-toppings').textContent = toppings.length
+        ? toppings.map(t => t.name).join(', ')
+        : 'None';
+      document.getElementById('custom-total-price').textContent = `₹${total}`;
+    }
+
+    document.getElementById('add-custom-box-btn').addEventListener('click', () => {
+      const { base, sauce, toppings } = customSelection;
+      const total = base.price + sauce.price + toppings.reduce((sum, t) => sum + t.price, 0);
+      const toppingNames = toppings.length ? ` + ${toppings.map(t => t.name).join(', ')}` : '';
+      const label = `Custom Box (${base.name}, ${sauce.name}${toppingNames})`;
+      addToCart('custom-' + Date.now(), label, total);
+    });
+
+    // =========================================================================
+    // 4. CART DRAWER & WHATSAPP CHECKOUT
+    // =========================================================================
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartBackdrop = document.getElementById('cart-backdrop');
+
+    function openCart() {
+      cartBackdrop.classList.remove('hidden');
+      setTimeout(() => cartBackdrop.classList.remove('opacity-0'), 10);
+      cartDrawer.classList.remove('translate-x-full');
+    }
+
+    function closeCart() {
+      cartBackdrop.classList.add('opacity-0');
+      cartDrawer.classList.add('translate-x-full');
+      setTimeout(() => cartBackdrop.classList.add('hidden'), 300);
+    }
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+
+    function addToCart(id, name, price) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, price, qty: 1 });
+      }
+      renderCart();
+      showToast(`Added "${name}" to your box! 🍟`);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const countBadge = document.getElementById('cart-count-badge');
+      const subtotalEl = document.getElementById('cart-subtotal');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      countBadge.textContent = totalItems;
+      subtotalEl.textContent = `₹${subtotal}`;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 space-y-3">
+            <div class="text-5xl">🍟</div>
+            <h4 class="font-display text-xl font-bold text-plum">Your 1DA Box is empty!</h4>
+            <p class="text-sm text-plum/65 font-medium">Add some loaded fries or build a custom box to get started.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="bg-white p-4 rounded-2xl border-2 border-plum pop-shadow-sm flex items-center justify-between gap-3">
+          <div class="flex-1 min-w-0">
+            <h4 class="font-display font-bold text-plum text-base leading-snug truncate">${item.name}</h4>
+            <div class="text-sm font-extrabold text-periRed">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="updateQty('${item.id}', -1)" class="w-8 h-8 rounded-lg bg-cream border-2 border-plum font-bold hover:bg-periRed hover:text-white transition-colors cursor-pointer">-</button>
+            <span class="font-display font-bold w-5 text-center">${item.qty}</span>
+            <button onclick="updateQty('${item.id}', 1)" class="w-8 h-8 rounded-lg bg-fryGold border-2 border-plum font-bold hover:bg-electricMint transition-colors cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('whatsapp-checkout-btn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        showToast('Add at least one item before ordering! 🍟');
+        return;
+      }
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const lines = cart.map(item => `• ${item.qty}x ${item.name} (₹${item.price * item.qty})`).join('\n');
+      const message = `Hi 1DA Fries! 🍟 I'd like to order:\n\n${lines}\n\nTotal: ₹${subtotal}\nPickup/Delivery at BU Gate No. 2, Jhansi.`;
+      const waUrl = `https://wa.me/917348746625?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 5. THREE.JS INTERACTIVE 3D FRY CARTON SCENE
+    // =========================================================================
+    let scene, camera, renderer, fryGroup, cartonMesh, friesArray = [], orbitingItems = [], burstParticles = [];
+    let isDragging = false, prevPointer = { x: 0, y: 0 };
+    let targetRotX = 0.15, targetRotY = -0.35;
+    let shakeTimer = 0;
+
+    function create1DABadgeTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      // Bright Red Carton Front
+      ctx.fillStyle = '#FF3B30';
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Yellow Rounded Badge
+      ctx.fillStyle = '#FFD23F';
+      ctx.beginPath();
+      ctx.roundRect(76, 130, 360, 230, 48);
+      ctx.fill();
+      ctx.lineWidth = 18;
+      ctx.strokeStyle = '#140B29';
+      ctx.stroke();
+
+      // "1DA" Text
+      ctx.fillStyle = '#140B29';
+      ctx.font = '900 135px Fredoka, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('1DA', 256, 225);
+
+      // "FRIES" Subtext
+      ctx.fillStyle = '#FF3B30';
+      ctx.font = '800 54px Fredoka, sans-serif';
+      ctx.fillText('FRIES', 256, 315);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.needsUpdate = true;
+      return texture;
+    }
+
+    function init3DScene() {
+      const container = document.getElementById('hero-canvas-container');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const width = container.clientWidth || 400;
+      const height = container.clientHeight || 400;
+
+      scene = new THREE.Scene();
+
+      camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+      camera.position.set(0, 0.8, 7.2);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      // Lighting
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xfff5d6, 1.0);
+      keyLight.position.set(5, 8, 6);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0x00e5a0, 0.9, 20);
+      rimLight.position.set(-5, 3, -4);
+      scene.add(rimLight);
+
+      const warmLight = new THREE.PointLight(0xff3b30, 0.8, 20);
+      warmLight.position.set(4, -3, 4);
+      scene.add(warmLight);
+
+      // Main Fry Group
+      fryGroup = new THREE.Group();
+      scene.add(fryGroup);
+
+      // 1) Trapezoid French Fry Carton (CylinderGeometry with 4 radial segments)
+      const cartonGeo = new THREE.CylinderGeometry(1.55, 1.05, 2.3, 4, 1);
+      cartonGeo.rotateY(Math.PI / 4); // Align flat face forward
+
+      const redMat = new THREE.MeshStandardMaterial({ color: 0xff3b30, roughness: 0.35, metalness: 0.05 });
+      const frontMat = new THREE.MeshStandardMaterial({ map: create1DABadgeTexture(), roughness: 0.3 });
+
+      cartonMesh = new THREE.Mesh(cartonGeo, redMat);
+      cartonMesh.position.y = -0.7;
+      fryGroup.add(cartonMesh);
+
+      // Front Curved/Flat Badge Plane for crisp "1DA FRIES" logo
+      const badgeGeo = new THREE.PlaneGeometry(1.65, 1.65);
+      const badgeMesh = new THREE.Mesh(badgeGeo, frontMat);
+      badgeMesh.position.set(0, -0.72, 1.02);
+      badgeMesh.rotation.x = -0.14;
+      fryGroup.add(badgeMesh);
+
+      // 2) ~18 Chunky Golden-Yellow 3D French Fries
+      const fryMat1 = new THREE.MeshStandardMaterial({ color: 0xffd23f, roughness: 0.45 });
+      const fryMat2 = new THREE.MeshStandardMaterial({ color: 0xffb703, roughness: 0.5 });
+
+      for (let i = 0; i < 18; i++) {
+        const h = 1.6 + Math.random() * 1.1;
+        const fryGeo = new THREE.BoxGeometry(0.24, h, 0.24);
+        const fry = new THREE.Mesh(fryGeo, i % 2 === 0 ? fryMat1 : fryMat2);
+
+        const angle = (i / 18) * Math.PI * 2;
+        const radius = 0.2 + Math.random() * 0.65;
+        const baseX = Math.cos(angle) * radius;
+        const baseZ = Math.sin(angle) * radius * 0.7;
+        const baseY = 0.55 + Math.random() * 0.45;
+
+        fry.position.set(baseX, baseY, baseZ);
+        fry.rotation.z = (Math.random() - 0.5) * 0.45;
+        fry.rotation.x = (Math.random() - 0.5) * 0.35;
+
+        fry.userData = { baseY, jumpOffset: 0, velocity: 0 };
+        fryGroup.add(fry);
+        friesArray.push(fry);
+      }
+
+      // 3) Orbiting 3D Cheese Cubes, Peri-Peri Spice Spheres & Sauce Droplets
+      const cheeseMat = new THREE.MeshStandardMaterial({ color: 0xffd23f, roughness: 0.3 });
+      const chiliMat = new THREE.MeshStandardMaterial({ color: 0xff3b30, roughness: 0.25, metalness: 0.1 });
+      const mintMat = new THREE.MeshStandardMaterial({ color: 0x00e5a0, roughness: 0.2 });
+
+      for (let i = 0; i < 12; i++) {
+        let mesh;
+        if (i % 3 === 0) {
+          mesh = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.32), cheeseMat);
+        } else if (i % 3 === 1) {
+          mesh = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 14), chiliMat);
+        } else {
+          mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.18), mintMat);
+        }
+
+        const orbitRadius = 2.1 + Math.random() * 0.85;
+        const orbitAngle = (i / 12) * Math.PI * 2;
+        const orbitHeight = (Math.random() - 0.5) * 2.6;
+
+        mesh.userData = {
+          radius: orbitRadius,
+          angle: orbitAngle,
+          speed: 0.008 + Math.random() * 0.01,
+          yBase: orbitHeight
+        };
+        scene.add(mesh);
+        orbitingItems.push(mesh);
+      }
+
+      // Pointer / Touch Drag Events
+      container.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        prevPointer = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+      window.addEventListener('pointermove', (e) => {
+        if (isDragging) {
+          const dx = e.clientX - prevPointer.x;
+          const dy = e.clientY - prevPointer.y;
+          targetRotY += dx * 0.012;
+          targetRotX = Math.max(-0.6, Math.min(0.7, targetRotX + dy * 0.01));
+          prevPointer = { x: e.clientX, y: e.clientY };
+        }
+      });
+
+      // Responsive Resize
+      window.addEventListener('resize', () => {
+        if (!container || !renderer || !camera) return;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+
+      animate3D();
+    }
+
+    // Flavor Burst Particle Spawner & Fry Jump
+    window.triggerFlavorBurst = function(type) {
+      const statusEl = document.getElementById('flavor-status');
+      let color = 0xff3b30;
+
+      if (type === 'periperi') {
+        color = 0xff3b30;
+        statusEl.textContent = '🔥 Peri-Peri Dust Burst!';
+      } else if (type === 'cheese') {
+        color = 0xffd23f;
+        statusEl.textContent = '🧀 Extra Molten Cheese!';
+      } else {
+        color = 0x00e5a0;
+        statusEl.textContent = '💥 Shaking 1DA Box!';
+      }
+
+      shakeTimer = 28;
+
+      // Make all fries jump playfully
+      friesArray.forEach(fry => {
+        fry.userData.velocity = 0.14 + Math.random() * 0.12;
+      });
+
+      // Spawn 28 colorful 3D burst particles
+      const pMat = new THREE.MeshStandardMaterial({ color, roughness: 0.3 });
+      for (let i = 0; i < 28; i++) {
+        const geo = type === 'cheese'
+          ? new THREE.BoxGeometry(0.18, 0.18, 0.18)
+          : new THREE.SphereGeometry(0.11, 8, 8);
+        const particle = new THREE.Mesh(geo, pMat);
+        particle.position.set(
+          (Math.random() - 0.5) * 1.4,
+          0.6 + Math.random() * 0.8,
+          (Math.random() - 0.5) * 1.4
+        );
+        particle.userData = {
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: 0.08 + Math.random() * 0.15,
+          vz: (Math.random() - 0.5) * 0.16,
+          life: 1.0
+        };
+        scene.add(particle);
+        burstParticles.push(particle);
+      }
+    };
+
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      const time = Date.now() * 0.0015;
+
+      if (fryGroup) {
+        if (!isDragging) {
+          targetRotY += 0.0045;
+        }
+        fryGroup.rotation.y += (targetRotY - fryGroup.rotation.y) * 0.1;
+        fryGroup.rotation.x += (targetRotX - fryGroup.rotation.x) * 0.1;
+        fryGroup.position.y = Math.sin(time * 1.6) * 0.12;
+
+        // Shake effect
+        if (shakeTimer > 0) {
+          fryGroup.position.x = (Math.random() - 0.5) * 0.22;
+          shakeTimer--;
+        } else {
+          fryGroup.position.x *= 0.8;
+        }
+      }
+
+      // Fry jump physics
+      friesArray.forEach(fry => {
+        if (fry.userData.jumpOffset > 0 || fry.userData.velocity > 0) {
+          fry.userData.jumpOffset += fry.userData.velocity;
+          fry.userData.velocity -= 0.015; // gravity
+          if (fry.userData.jumpOffset < 0) {
+            fry.userData.jumpOffset = 0;
+            fry.userData.velocity = 0;
+          }
+          fry.position.y = fry.userData.baseY + fry.userData.jumpOffset;
+        }
+      });
+
+      // Orbiting items
+      orbitingItems.forEach(item => {
+        item.userData.angle += item.userData.speed;
+        item.position.x = Math.cos(item.userData.angle) * item.userData.radius;
+        item.position.z = Math.sin(item.userData.angle) * item.userData.radius;
+        item.position.y = item.userData.yBase + Math.sin(time * 2 + item.userData.angle) * 0.25;
+        item.rotation.x += 0.02;
+        item.rotation.y += 0.025;
+      });
+
+      // Burst particles
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const p = burstParticles[i];
+        p.position.x += p.userData.vx;
+        p.position.y += p.userData.vy;
+        p.position.z += p.userData.vz;
+        p.userData.vy -= 0.007;
+        p.userData.life -= 0.022;
+        p.scale.setScalar(Math.max(0.01, p.userData.life));
+        if (p.userData.life <= 0) {
+          scene.remove(p);
+          burstParticles.splice(i, 1);
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    // Initialize everything on window load
+    window.onload = function () {
+      renderMenuTabs();
+      renderMenuGrid();
+      renderCustomizer();
+      renderCart();
+      init3DScene();
+    };
+  </script>
+</body>
+</html>
